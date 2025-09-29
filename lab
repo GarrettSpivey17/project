@@ -1,0 +1,95 @@
+def showItemlist(ItemList):
+     for n in range(len(ItemList)):
+         print(f"{n + 1}. {ItemList[n]}")
+
+
+def addItem(ItemList):
+    userInput = input("Item Name ")
+    userInput = input("Item Price")
+    ItemList.append(userInput.title())
+
+def removeitem(studentList):
+    userInput = input("Give me a student name to add! Type \"DONE\" to exit. ")
+    if(userInput.upper() == "DONE" ):
+        return
+    else:
+        while(userInput != "DONE"):
+            studentList.append(userInput.title())
+            userInput = input("Give me a student name to add! Type \"DONE\" to exit. ")
+
+def removeStudent(studentList): 
+    showItemlist(studentList)
+    try:
+        userInput = int(input("Which student do you wish to remove by the number? "))
+        if(userInput < 1 or userInput > len(studentList)):
+            raise ValueError("Invalid Choice!")
+        
+        temp = studentList.pop(userInput - 1)
+        tempUserInput = input(f"Are you sure you want to remove {temp}? (Y/N)")
+        if(tempUserInput.upper() == "N"):
+            studentList.insert(userInput - 1, temp)
+        
+        showItemlist(studentList)
+                
+    except ValueError:
+        print("You entered an invalid choice! Try again!")
+        #recursion
+        removeStudent(studentList)
+
+def showMainMenu():
+    print("------------------------")
+    print("1) Add item")
+    print("2) View cart")
+    print("3) Remove item")
+    print("4) Checkout")
+    print("5) Quit")
+    print("------------------------")
+    try:
+        userChoice = int(input("Please select which option you wish to do! "))
+        if(userChoice < 1 or userChoice > 5):
+            raise ValueError("Invalid reponse! Try again!")
+        return userChoice
+    except ValueError:
+        print("Invalid reponse! Try again!")
+        showMainMenu()
+
+def greeting():
+    cafename = "Lukes Diner"
+    taxrate = "0.08" 
+    print(f"------Welcome to {cafename}, Tax {taxrate}------")
+    
+    
+    
+    
+
+def exitMessage():
+     print("Thank you for visting Lukes! Goodbye...")
+
+def createStarterList():
+    return ["coffee" , "Latte", "Cappicino", "Danny"]    
+    
+
+def main():
+    #this creates a list for my class... maybe later we can create other class lists.
+    #mattsCSCI1250201List = createStarterList()
+    lukesList = createStarterList
+    greeting()  
+
+    userMenuChoice = showMainMenu()
+    while(userMenuChoice != 5):
+        if(userMenuChoice == 1):
+            showItemlist(lukesList)
+            userMenuChoice = showMainMenu()
+        elif(userMenuChoice == 2):
+            addItem(lukesList)
+            userMenuChoice = showMainMenu()
+        elif(userMenuChoice == 3):
+            addItem(lukesList)
+            userMenuChoice = showMainMenu()
+        elif(userMenuChoice == 4):
+            removeStudent(lukesList)
+            userMenuChoice = showMainMenu()
+      
+    exitMessage() 
+
+main()
